@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTERACTIVE WEB FROM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+      font-size: 14px;
+    }
+
+    input:focus {
+      border-color: #4a90e2;
+      box-shadow: 0 0 5px rgba(74, 144, 226, 0.4);
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #4a90e2;
+      border: none;
+      color: #fff;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #357abd;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>Sign Up</h2>
+    <form id="signupForm" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" required />
+      <div class="error" id="nameError"></div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required />
+      <div class="error" id="emailError"></div>
+
+      <label for="phone">Phone</label>
+      <input type="text" id="phone" required />
+      <div class="error" id="phoneError"></div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required />
+      <div class="error" id="passwordError"></div>
+
+      <button type="submit">Register</button>
+      <div class="success" id="successMessage"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("signupForm");
+
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const phoneInput = document.getElementById("phone");
+    const passwordInput = document.getElementById("password");
+
+    const nameError = document.getElementById("nameError");
+    const emailError = document.getElementById("emailError");
+    const phoneError = document.getElementById("phoneError");
+    const passwordError = document.getElementById("passwordError");
+    const successMessage = document.getElementById("successMessage");
+
+    // Validation functions
+    function validateName() {
+      if (nameInput.value.trim() === "") {
+        nameError.textContent = "Name is required.";
+        return false;
+      }
+      nameError.textContent = "";
+      return true;
+    }
+
+    function validateEmail() {
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(emailInput.value.trim())) {
+        emailError.textContent = "Enter a valid email address.";
+        return false;
+      }
+      emailError.textContent = "";
+      return true;
+    }
+
+    function validatePhone() {
+      const phonePattern = /^[0-9]{10}$/;
+      if (!phonePattern.test(phoneInput.value.trim())) {
+        phoneError.textContent = "Enter a valid 10-digit phone number.";
+        return false;
+      }
+      phoneError.textContent = "";
+      return true;
+    }
+
+    function validatePassword() {
+      if (passwordInput.value.length < 6) {
+        passwordError.textContent = "Password must be at least 6 characters.";
+        return false;
+      }
+      passwordError.textContent = "";
+      return true;
+    }
+
+    // Real-time validation
+    nameInput.addEventListener("blur", validateName);
+    emailInput.addEventListener("blur", validateEmail);
+    phoneInput.addEventListener("blur", validatePhone);
+    passwordInput.addEventListener("blur", validatePassword);
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const isNameValid = validateName();
+      const isEmailValid = validateEmail();
+      const isPhoneValid = validatePhone();
+      const isPasswordValid = validatePassword();
+
+      if (isNameValid && isEmailValid && isPhoneValid && isPasswordValid) {
+        successMessage.textContent = "Registration successful!";
+        form.reset();
+      } else {
+        successMessage.textContent = "";
+      }
+    });
+  </script>
+
+</body>
+</html>
